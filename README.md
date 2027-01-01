@@ -1,0 +1,24 @@
+# AccessCheck
+
+AccessCheck is a web accessibility auditing platform. The first release keeps the existing Next.js interface and adds a Django REST API, PostgreSQL storage, and an isolated Playwright/axe-core scanner.
+
+## Run the full stack
+
+Prerequisites: Docker Engine with Docker Compose.
+
+1. Copy `.env.example` to `.env`.
+2. Replace `DJANGO_SECRET_KEY`, `POSTGRES_PASSWORD`, and `SCANNER_TOKEN` with unique secrets. Keep `DJANGO_DEBUG=true` only for local development.
+3. Run `docker compose up --build`.
+4. Open `http://localhost:3000`. The API health check is `http://localhost:8000/api/health/`.
+
+The scanner is isolated from the database and Redis networks and validates DNS results and every browser request. Production deployments must also enforce outbound network filtering to block private, loopback, link-local, reserved, and cloud metadata destinations; application URL checks alone cannot eliminate DNS rebinding risks.
+
+Automated results use the WCAG tags supported by the pinned axe-core version. axe-core 4.10.3 exposes WCAG 2.2 AA tags, but not 2.2 A or AAA tags, so scans do not cover every success criterion at those levels and are not a conformance certification. Combine them with manual evaluation.
+
+## Project layout
+
+- `Frontend/` — Next.js UI. Registration, sign-in, and scan history use the backend; no demo account or mock scan history is provided.
+- `Backend/` — Django REST Framework, authentication, PostgreSQL models, reports, dashboard, and Celery jobs.
+- `Scanner/` — Node.js worker that runs Playwright and axe-core.
+
+See [Backend/README.md](./Backend/README.md) for API notes.
