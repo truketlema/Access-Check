@@ -79,9 +79,6 @@ export function LiveContrastStudio() {
         style={{ backgroundColor: bg, color: fg }}
       >
         <div className="space-y-1.5 max-w-md">
-          <div className="font-display text-2xl sm:text-3xl font-semibold leading-tight">
-            Clarity is the quietest form of luxury.
-          </div>
           <p className="text-sm opacity-90">
             Readable copy ensures every visitor navigates your interface effortlessly.
           </p>

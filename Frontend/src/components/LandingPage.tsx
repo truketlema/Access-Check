@@ -648,7 +648,7 @@ export function LandingPage({
               transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
               className="lg:col-span-5 relative overflow-hidden rounded-2xl border border-[#D4AF37]/25 bg-[#090908] min-h-[340px]"
             >
-              <div aria-hidden="true" className="absolute inset-0 flex items-center justify-center pb-20">
+              <div aria-hidden="true" className="absolute inset-0 flex items-center justify-center">
                 <div className="flex w-full flex-col items-center px-8">
                   <div className="w-full max-w-[310px] aspect-[16/10] rounded-xl border border-[#D4AF37]/35 bg-[#11100D] p-4 shadow-[0_0_60px_rgba(212,175,55,0.08)]">
                     <div className="flex items-center gap-1.5 border-b border-[#2A261E] pb-3">
@@ -677,8 +677,6 @@ export function LandingPage({
                       </p>
                     </div>
                   </div>
-                  <div className="h-8 w-16 bg-gradient-to-b from-[#77705D] to-[#2B281F]" />
-                  <div className="h-2 w-32 rounded-full bg-[#77705D]" />
                 </div>
               </div>
               <div
@@ -687,9 +685,6 @@ export function LandingPage({
               />
               <div className="absolute bottom-6 left-6 right-6 space-y-2">
                 <p className="text-xs font-medium text-[#F2D479]">Code-level insight</p>
-                <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#F7F3E8] leading-tight">
-                  Accessibility, made visible
-                </h2>
                 <p className="text-sm text-[#D8D0BE] leading-relaxed">
                   Every finding connects a real barrier to a clear, actionable fix.
                 </p>
@@ -720,9 +715,6 @@ export function LandingPage({
             className="max-w-2xl mb-14"
           >
             <p className="text-sm font-medium text-[#F2D479] mb-2">Workflow</p>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#F7F3E8] text-balance leading-[1.12]">
-              From a single URL to <span className="gold-text-accent">lasting clarity</span>
-            </h2>
           </motion.div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -760,9 +752,6 @@ export function LandingPage({
           <div className="grid lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-5">
               <p className="text-sm font-medium text-[#F2D479] mb-2">Scoring methodology</p>
-              <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#F7F3E8] text-balance">
-                Documented scoring, honestly scoped
-              </h2>
               <p className="mt-4 text-base leading-relaxed text-[#CCC3B0]">
                 Every scan starts at 100 and deducts weighted penalties by severity and affected
                 element count.
