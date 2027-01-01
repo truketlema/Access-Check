@@ -1,0 +1,118 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-accesscheck}
+      POSTGRES_USER: ${POSTGRES_USER:-accesscheck}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-accesscheck} -d ${POSTGRES_DB:-accesscheck}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - app_internal
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - app_internal
+
+  scanner:
+    build: ./Scanner
+    environment:
+      PORT: 4001
+      SCANNER_TOKEN: ${SCANNER_TOKEN:?Set SCANNER_TOKEN in .env}
+      MAX_CONCURRENT_SCANS: 2
+      MAX_SCAN_REQUESTS: 80
+      NAVIGATION_TIMEOUT_MS: 25000
+    expose:
+      - "4001"
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 1G
+    networks:
+      - scanner_internal
+      - scanner_egress
+    restart: unless-stopped
+
+  backend:
+    build: ./Backend
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql://accesscheck:${POSTGRES_PASSWORD}@db:5432/accesscheck}
+      CELERY_BROKER_URL: redis://redis:6379/0
+      SCANNER_URL: http://scanner:4001/scan
+    command: sh -c "python manage.py migrate && gunicorn --bind 0.0.0.0:8000 --workers 3 accesscheck.wsgi:application"
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      scanner:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health/', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - app_internal
+      - scanner_internal
+    restart: unless-stopped
+
+  scan-worker:
+    build: ./Backend
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql://accesscheck:${POSTGRES_PASSWORD}@db:5432/accesscheck}
+      CELERY_BROKER_URL: redis://redis:6379/0
+      SCANNER_URL: http://scanner:4001/scan
+    command: celery -A accesscheck worker --loglevel=INFO --concurrency=2
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      backend:
+        condition: service_healthy
+    networks:
+      - app_internal
+      - scanner_internal
+    restart: unless-stopped
+
+  frontend:
+    build: ./Frontend
+    environment:
+      NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://localhost:8000/api}
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    networks:
+      - frontend
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+
+networks:
+  app_internal:
+    internal: true
+  scanner_internal:
+    internal: true
+  scanner_egress:
+  frontend:
