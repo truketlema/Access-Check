@@ -820,13 +820,6 @@ export function LandingPage({
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-4 shrink-0">
-              <button
-                type="button"
-                onClick={onOpenDashboard}
-                className="gold-button-luxe min-h-12 px-7 rounded-lg text-sm font-semibold cursor-pointer whitespace-nowrap"
-              >
-                Open Dashboard
-              </button>
               <a
                 href="https://github.com/dequelabs/axe-core"
                 target="_blank"
@@ -841,34 +834,6 @@ export function LandingPage({
         </section>
       </main>
 
-      <footer className="bg-[#070706] border-t border-[#2A251C]">
-        <div className="max-w-7xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm text-[#A39A87]">
-          <div>
-            <span className="font-display text-base font-semibold text-[#F7F3E8]">AccessCheck</span>
-            <span aria-hidden="true" className="mx-2 text-[#4F4736]">
-              ·
-            </span>
-            <span>Making the Web Accessible to Everyone</span>
-          </div>
-          <div className="flex flex-wrap items-center gap-5">
-            <button
-              type="button"
-              onClick={onOpenDashboard}
-              className="hover:text-[#F2D479] hover:underline underline-offset-4 cursor-pointer"
-            >
-              Dashboard
-            </button>
-            <button
-              type="button"
-              onClick={() => onOpenAuth('login')}
-              className="hover:text-[#F2D479] hover:underline underline-offset-4 cursor-pointer"
-            >
-              Sign In
-            </button>
-            <span>Specification v1.0 · January 2027</span>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }

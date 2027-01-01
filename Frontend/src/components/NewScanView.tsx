@@ -88,9 +88,9 @@ export function NewScanView({
   };
 
   return (
-    <div className="max-w-3xl space-y-8 animate-rise-1">
+    <div className="w-full max-w-3xl mx-auto space-y-8 animate-rise-1">
       <div>
-        <h1 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#F5F1E6]">
+        <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[#F5F1E6]">
           New Accessibility Scan
         </h1>
         <p className="mt-2 text-sm text-[#C9C1AF] leading-relaxed">

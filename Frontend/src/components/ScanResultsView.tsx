@@ -104,7 +104,7 @@ export function ScanResultsView({
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>Back</span>
           </button>
-          <h1 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#F5F1E6] break-words">
+          <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[#F5F1E6] break-words">
             {scan.domain}
           </h1>
           <p className="mt-1.5 text-sm text-[#C9C1AF] break-all">

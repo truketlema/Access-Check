@@ -42,7 +42,7 @@ export function ReportsView({ scans, defaultFormat, onOpenScan, onNotify }: Repo
     <div className="space-y-8 animate-rise-1">
       <div className="no-print flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#F5F1E6]">
+          <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[#F5F1E6]">
             Accessibility Reports
           </h1>
           <p className="mt-1.5 text-sm text-[#C9C1AF]">

@@ -41,7 +41,7 @@ export function DashboardView({
   if (metrics.totalScans === 0) {
     return (
       <div className="atelier-card rounded-2xl p-12 text-center">
-        <h1 className="font-display text-3xl font-semibold text-[#F7F3E8]">
+        <h1 className="font-display text-2xl font-semibold text-[#F7F3E8]">
           No accessibility scans yet
         </h1>
         <p className="mt-2 text-sm text-[#CCC3B0] max-w-md mx-auto leading-relaxed">
@@ -69,7 +69,7 @@ export function DashboardView({
           className="animate-scan-beam pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-transparent via-[#F2D479]/10 to-transparent"
         />
         <div className="relative space-y-2.5">
-          <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#F7F3E8]">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#F7F3E8]">
             Accessibility <span className="gold-text-accent">Overview</span>
           </h1>
           <p className="text-sm text-[#CCC3B0] max-w-xl leading-relaxed">

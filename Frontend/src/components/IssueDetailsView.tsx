@@ -45,7 +45,7 @@ export function IssueDetailsView({
           <span className="font-mono">{rule.ruleId}</span>
         </div>
 
-        <h1 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#F5F1E6]">
+        <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[#F5F1E6]">
           {violation.title}
         </h1>
       </div>
