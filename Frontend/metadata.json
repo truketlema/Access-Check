@@ -1,0 +1,6 @@
+{
+  "name": "AccessCheck",
+  "description": "Open-source web accessibility auditing platform to scan websites, understand WCAG violations, review actionable fixes, and track improvements.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
