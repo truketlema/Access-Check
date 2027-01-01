@@ -258,8 +258,9 @@ export function LandingPage({
                 Open-source web accessibility auditing
               </p>
 
-              <h1 className="font-display text-balance font-bold tracking-tight text-[#F7F3E8] leading-[1.06] text-[clamp(2.5rem,4.8vw,4.25rem)]">
-                Make the web <span className="gold-text-accent">unmistakably</span>{' '}
+              <h1 className="font-display text-balance font-bold tracking-tight text-[#F7F3E8] leading-[1.06] text-[clamp(2.25rem,4.5vw,3.75rem)]">
+                Make the web  <span className="gold-text-accent">unmistakably</span>
+                <br />
                 accessible
               </h1>
 
@@ -820,6 +821,13 @@ export function LandingPage({
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-4 shrink-0">
+              <button
+                type="button"
+                onClick={onOpenDashboard}
+                className="gold-button-luxe min-h-12 px-7 rounded-lg text-sm font-semibold cursor-pointer whitespace-nowrap"
+              >
+                Open Dashboard
+              </button>
               <a
                 href="https://github.com/dequelabs/axe-core"
                 target="_blank"
